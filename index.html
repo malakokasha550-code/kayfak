@@ -39,33 +39,48 @@ output{display:block;margin-top:10px;font-weight:700}
 <output id="d" aria-live="polite"></output>
 <label>السعر<input id="p" readonly></label>
 <label>طريقة الدفع<select id="m"><option>فودافون كاش</option><option>عند الاستلام</option></select></label>
-<label id="vl">الرقم اللي هتحوّلي أو هتحوّل منه<input id="v" type="tel" inputmode="numeric" maxlength="11" placeholder="010xxxxxxxx"></label>
-<button id="go">جَهِّزوا مَطلَبي</button>
-<textarea id="o" rows="4" readonly hidden></textarea>
-<p>ولكَ معَ أوّلِ مَطلَبٍ تَمرٌ، هَديّةً مِنّا. ورقمُ فودافون كاش يأتيكَ خبرُه قريباً.</p>
+<label>اسمك<input id="nm"></label>
+<label>رقم الواتساب<input id="wa" type="tel" inputmode="numeric" maxlength="11" placeholder="010xxxxxxxx"></label>
+<label><input type="checkbox" id="rm" style="width:auto"> ذكِّروني قبل ما البن يخلص</label>
+<label>العنوان بالتفصيل<textarea id="ad" rows="2"></textarea></label>
+<p id="vi">حوِّل على فودافون كاش: <strong dir="ltr">01034093648</strong> <button type="button" id="cp">انسخ الرقم</button>لو السعر لسه ما اتحددش، ما تحوّلش غير لما نأكدلك المبلغ.<br>سكرين التحويل:<input id="sh" type="file" accept="image/*"></p>
+<label>لينك اللوكيشن من خرائط جوجل (Maps)<input id="loc" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+<button type="button" id="gps">خُذ موقعي الحالي</button>
+<output id="gm" aria-live="polite"></output>
+<button id="go">أرسِل طلبي</button>
+<output id="er" aria-live="polite"></output>
+<p>ولكَ معَ أوّلِ طلبٍ تَمرٌ هديّةً منّا.</p>
 
-<h2>عَهدُ الوَفاء</h2>
-<p>مَنِ ابتاعَ مِنّا خَمساً، فلهُ في السّادسةِ كيسٌ صغيرٌ هديّة.</p>
+<h2>عَهدُ الأصدقاء</h2>
+<p>مَنِ ابتاعَ مِنّا خَمساً، فلهُ في السّادسةِ كيسٌ صغيرٌ هديّة. وبعدَ السّادسةِ يبدأُ العهدُ من جديد.</p>
 <div class="cups"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>هدية</span></div>
 
 <h2>قهوتُكَ في انتظارِك</h2>
 <blockquote>قِفا نَبكِ مِن ذِكرى حَبيبٍ ومَنزِلِ<br>بِسِقطِ اللِّوى بينَ الدَّخولِ فحَومَلِ<small>امرؤ القيس</small></blockquote>
 <p>ذاكَ وقفَ على الأطلالِ يَذكُرُ أحبابَه، ونحنُ لا نَرضى لكَ أن تقفَ على كيسٍ خالٍ. فإن أذِنتَ لنا، ذكَّرناكَ قبلَ نَفادِ بُنِّكَ بثلاثِ ليالٍ.</p>
-<label>رقمُ واتسابِك (إن أحببتَ أن نُذَكِّرَك)<input id="wa" type="tel" inputmode="numeric" maxlength="11" placeholder="010xxxxxxxx"></label>
-<p>بكتابةِ رقمِك فقد أذِنتَ لنا بتذكيرِك. (التذكيرُ لم يُفعَّل بعد.)</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 function days(){const n=Math.max(1,+$('c').value||1);const g=$('b').value==='قهوة سريعة الذوبان'?2:7;return Math.floor(+$('w').value/(g*n))}
 const KILO={};/* سعر الكيلو لكل صنف، مثال: 'بن سادة':500 */
 function price(){const k=KILO[$('b').value];$('p').value=k?Math.round(k*$('w').value/1000)+' جنيه':'هيتحدد قريب'}
-$('m').addEventListener('change',()=>{$('vl').hidden=$('m').value!=='فودافون كاش';$('o').hidden=true});
-function upd(){price();$('d').textContent='الكيس هيكفيك حوالي '+days()+' يوم.';$('o').hidden=true}
+$('m').addEventListener('change',()=>{$('vi').hidden=$('m').value!=='فودافون كاش';$('er').textContent=''});
+function upd(){price();$('d').textContent='الكيس هيكفيك حوالي '+days()+' يوم.';$('er').textContent=''}
 ['w','c'].forEach(i=>$(i).addEventListener('input',upd));
-$('r').addEventListener('change',()=>$('o').hidden=true);
 $('b').addEventListener('change',()=>{$('r').disabled=$('b').value==='قهوة سريعة الذوبان';upd()});
-$('wa').addEventListener('input',()=>$('o').hidden=true);
-$('go').onclick=()=>{const o=$('o');o.value='طلب كيفك:\n'+$('b').value+($('r').disabled?'':'\nتحميص '+$('r').value)+'\n'+$('w').selectedOptions[0].text+'\nالسعر: '+$('p').value+'\nالدفع: '+$('m').value+($('vl').hidden||!$('v').value?'':' من '+$('v').value)+($('wa').value?'\nذكِّروني على واتساب: '+$('wa').value:'')+'\n(ده نموذج تجريبي، الطلب لسه ما بيتبعتش)';o.hidden=false};
+const ORDERS_URL=''; /* الصقي هنا لينك Apps Script */
+$('cp').onclick=()=>{navigator.clipboard.writeText('01034093648').then(()=>$('cp').textContent='اتنسخ',()=>{})};
+function img(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)})}
+$('go').onclick=async()=>{const er=$('er'),d={name:$('nm').value.trim(),phone:$('wa').value.trim(),address:$('ad').value.trim(),loc:$('loc').value,pay:$('m').value,remind:$('rm').checked,order:[$('b').value,$('r').disabled?'':'تحميص '+$('r').value,$('w').selectedOptions[0].text,'السعر: '+$('p').value].filter(Boolean).join('، ')};
+if(!d.name||!d.address||!/^01\d{9}$/.test(d.phone)){er.textContent='اكتب الاسم ورقم واتساب صحيح والعنوان.';return}
+if(!ORDERS_URL){er.textContent='استقبال الطلبات لسه ما اتفعّلش.';return}
+$('go').disabled=true;er.textContent='بنرسل طلبك...';
+try{const f=$('sh').files[0];if(f&&d.pay==='فودافون كاش')d.shot=await img(f);
+const j=await(await fetch(ORDERS_URL,{method:'POST',body:JSON.stringify(d)})).json();if(!j.ok)throw 0;
+er.textContent='وصلنا طلبك. ده رقم '+j.step+' في عهد الأصدقاء'+(j.step===6?'، ومعاه كيسك الهدية!':'.');
+document.querySelectorAll('.cups span').forEach((x,i)=>x.style.outline=i<j.step?'4px solid var(--copper)':'')}
+catch(e){er.textContent='الطلب ما وصلش. جرّب تاني أو كلمنا على 01034093648.';$('go').disabled=false}};
+$('gps').onclick=()=>{const g=$('gm'),fail=()=>g.textContent='تعذّر تحديد موقعك. انسخ لينك موقعك من خرائط جوجل والصقه في الخانة.';if(!navigator.geolocation)return fail();g.textContent='جارٍ تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{$('loc').value='https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;g.textContent='تم تحديد موقعك.'},fail,{enableHighAccuracy:true,timeout:10000})};
 upd();
 </script>
 </body>
