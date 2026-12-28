@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كَيْفَك | بن عربي لحد بابك</title>
 <meta name="claude:search" content="نموذج موقع لبراند بن اسمه كيفك. يختار الزائر خلطته ووزنها، ويحسب معاد خلوص الكيس، ويشوف كارت الولاء. التصميم بروح الصحرا والعرب قديماً: رمل ونسيج سدو وشعر.">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EBE5D9;--ink:#1A1817;--card:#F5F1E8;--copper:#4A3320;--line:#BFB2A0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1817;--ink:#EBE5D9;--card:#2B2420;--copper:#C66846;--line:#4A3320;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A1817;--ink:#EBE5D9;--card:#2B2420;--copper:#C66846;--line:#4A3320;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#EBE5D9;--ink:#1A1817;--card:#F5F1E8;--copper:#4A3320;--line:#BFB2A0;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#EBE5D9;--ink:#1A1817;--card:#F5F1E8;--copper:#4A3320;--line:#BFB2A0;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Tajawal,sans-serif}
 main::before{content:'';display:block;height:18px;background:repeating-linear-gradient(90deg,#C66846 0 18px,#1A1817 18px 24px,#EBE5D9 24px 30px,#1A1817 30px 36px)}blockquote{margin:24px 0;padding:14px;border-block:3px double var(--copper);text-align:center;font:700 24px/2 'Aref Ruqaa',serif}blockquote small{display:block;font:15px Tajawal,sans-serif}
 main{max-width:640px;margin:auto;padding:24px 18px}
@@ -21,10 +21,11 @@ label{display:block;margin-top:12px}
 .cups{display:flex;gap:8px}.cups span{flex:1;aspect-ratio:1;border:2px dashed var(--copper);border-radius:50%;display:grid;place-items:center}
 .cups span:last-child{background:var(--copper);color:var(--bg);border-style:solid}
 output{display:block;margin-top:10px;font-weight:700}
-h1,h2{color:#C66846}
+h1{color:#4A3320;font-family:'Reem Kufi',sans-serif}h2{color:#C66846}
 </style>
 </head>
 <body><main>
+<div id="sky" style="display:flex;gap:12px;align-items:center;justify-content:center;border-radius:14px;padding:12px;margin-top:12px;font-weight:700"><span id="si" style="font-size:34px"></span><span id="sg"></span></div>
 <h1>كَيْفَك</h1>
 <p><strong>حَيَّاكَ اللهُ أيّها الضَّيف!</strong> هنا يَطيبُ السَّمَر، ويَطولُ الحديثُ تحتَ القَمَر. قهوةٌ بروحِ كرمِ العرب، تأتيكَ إلى بابِكَ في قِنا.</p>
 <blockquote>أنا المَعشوقةُ السَّمرا<br>وأُجلى في الفَناجينِ<br>وعُودُ الهِندِ لي عِطرٌ<br>وذِكري شاعَ في الصِّينِ<small>من الشِّعرِ القديمِ في القهوة، مجهولُ القائل</small></blockquote>
@@ -54,7 +55,8 @@ h1,h2{color:#C66846}
 
 <h2>عَهدُ الأصدقاء</h2>
 <p>مَنِ ابتاعَ مِنّا خَمساً، فلهُ في السّادسةِ كيسٌ صغيرٌ هديّة. وبعدَ السّادسةِ يبدأُ العهدُ من جديد.</p>
-<div class="cups"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>هدية</span></div>
+<div id="moon" role="img" style="width:150px;height:150px;border-radius:50%;margin:12px auto;border:3px solid #C66846"></div>
+<p id="mt" style="text-align:center"></p>
 
 <h2>قهوتُكَ في انتظارِك</h2>
 <blockquote>قِفا نَبكِ مِن ذِكرى حَبيبٍ ومَنزِلِ<br>بِسِقطِ اللِّوى بينَ الدَّخولِ فحَومَلِ<small>امرؤ القيس</small></blockquote>
@@ -79,10 +81,19 @@ $('go').disabled=true;er.textContent='بنرسل طلبك...';
 try{const f=$('sh').files[0];if(f&&d.pay==='فودافون كاش')d.shot=await img(f);
 const j=await(await fetch(ORDERS_URL,{method:'POST',body:JSON.stringify(d)})).json();if(!j.ok)throw 0;
 er.textContent='وصلنا طلبك. ده رقم '+j.step+' في عهد الأصدقاء'+(j.step===6?'، ومعاه كيسك الهدية!':'.');
-document.querySelectorAll('.cups span').forEach((x,i)=>x.style.outline=i<j.step?'4px solid var(--copper)':'')}
+moon(j.step);try{localStorage.setItem('moon',j.step)}catch(e){}}
 catch(e){er.textContent='الطلب ما وصلش. جرّب تاني أو كلمنا على 01034093648.';$('go').disabled=false}};
 $('gps').onclick=()=>{const g=$('gm'),fail=()=>g.textContent='تعذّر تحديد موقعك. انسخ لينك موقعك من خرائط جوجل والصقه في الخانة.';if(!navigator.geolocation)return fail();g.textContent='جارٍ تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{$('loc').value='https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;g.textContent='تم تحديد موقعك.'},fail,{enableHighAccuracy:true,timeout:10000})};
 upd();
+</script>
+<script>
+function moon(n){const p=Math.round(n/6*100),m=document.getElementById('moon'),t=n>=6?'بقى بدر! كيسك الهدية مع الطلب ده 🌕':n?'قمرك كمّل '+n+' من 6':'كل طلب بيكمّل حتة من قمرك، والسادس بدر ومعاه هدية.';
+m.style.background='linear-gradient(to left,#F6DCA8 '+p+'%,#4A3320 '+p+'%)';m.setAttribute('aria-label',t);document.getElementById('mt').textContent=t}
+(()=>{let n=0;try{n=+localStorage.getItem('moon')||0}catch(e){}moon(n);
+const h=new Date().getHours(),day=h>=5&&h<17,k=document.getElementById('sky');
+document.getElementById('si').textContent=day?'☀️':'🌙';
+document.getElementById('sg').textContent=day?'صباحُك على كَيْفَك':'مساءُ السَّهَر.. يا قَمَر';
+k.style.background=day?'#F6DCA8':'#1A1817';k.style.color=day?'#4A3320':'#F6DCA8'})();
 </script>
 </body>
 </html>
